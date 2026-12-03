@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>기획재정부 | 국민과 함께하는 경제·재정 정보 포털</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <div class="gov-banner">
+    <div class="container gov-banner-inner">
+      <span class="gov-badge">
+        <svg class="gov-taegeuk" viewBox="0 0 36 24" width="24" height="16" aria-hidden="true">
+          <path d="M2 12 C6 3, 16 3, 18 12 C20 21, 30 21, 34 12 C30 2, 20 2, 18 10 C16 2, 6 2, 2 12 Z" fill="#C8102E"/>
+          <path d="M2 12 C6 21, 16 21, 18 12 C20 3, 30 3, 34 12 C30 22, 20 22, 18 14 C16 22, 6 22, 2 12 Z" fill="#003478"/>
+        </svg>
+        대한민국 정부 공식 정보 포털 안내
+      </span>
+      <div class="gov-links">
+        <a href="#faq">자주 묻는 질문</a>
+        <span class="divider">|</span>
+        <a href="#participation">국민참여예산</a>
+        <span class="divider">|</span>
+        <a href="#contact">기관 안내</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="대한민국 정부 기획재정부 정보 포털 홈">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 44" width="48" height="33">
+            <path d="M4 22 C11 5, 27 5, 32 22 C37 39, 53 39, 60 22 C53 2, 37 2, 32 18 C27 2, 11 2, 4 22 Z" fill="#C8102E"/>
+            <path d="M4 22 C11 39, 27 39, 32 22 C37 5, 53 5, 60 22 C53 42, 37 42, 32 26 C27 42, 11 42, 4 22 Z" fill="#003478"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <strong>대한민국 정부 · 기획재정부</strong>
+          <span>국민 정보전달 포털</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="#duties">주요 업무</a>
+        <a href="#budget">나라살림 한눈에</a>
+        <a href="#services">국민 체감 정책</a>
+        <a href="#org">조직도</a>
+        <a href="#participation">국민 참여</a>
+        <a href="#faq">정책 FAQ</a>
+      </nav>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#duties">주요 업무</a>
+      <a href="#budget">나라살림 한눈에</a>
+      <a href="#services">국민 체감 정책</a>
+      <a href="#org">조직도</a>
+      <a href="#participation">국민 참여</a>
+      <a href="#faq">정책 FAQ</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-pill">민생 안정 · 미래 성장 · 건전 재정</div>
+          <h1>국민의 삶을 바꾸는<br />경제·재정 정책, <span>기획재정부</span></h1>
+          <p class="hero-desc">
+            대한민국의 경제정책을 총괄하고, 국가 예산을 편성하며, 공정한 조세 제도와
+            대외경제 협력을 이끌어가는 기획재정부의 주요 업무를 쉽고 투명하게 소개합니다.
+          </p>
+
+          <!-- Search Box -->
+          <form class="hero-search" id="policySearchForm" role="search">
+            <label for="policySearchInput" class="sr-only">정책 또는 업무 키워드 검색</label>
+            <input
+              type="search"
+              id="policySearchInput"
+              placeholder="궁금한 업무나 키워드를 검색하세요 (예: 예산, 세제, 물가, 국채, 공공기관)"
+              autocomplete="off"
+            />
+            <button type="submit">검색</button>
+          </form>
+          <div class="search-tags">
+            <span>추천 검색:</span>
+            <button type="button" class="tag-btn" data-query="예산">국가예산</button>
+            <button type="button" class="tag-btn" data-query="세제">세제 개편</button>
+            <button type="button" class="tag-btn" data-query="물가">물가 안정</button>
+            <button type="button" class="tag-btn" data-query="공공기관">공공기관</button>
+          </div>
+          <div id="searchFeedback" class="search-feedback" aria-live="polite"></div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-photo-wrap">
+            <img src="moef-building.jpg" alt="정부세종청사 기획재정부 청사 전경" class="hero-photo" />
+            <div class="hero-photo-caption">정부세종청사 기획재정부 전경</div>
+          </div>
+
+          <div class="hero-cards">
+          <div class="stat-card">
+            <span class="stat-label">핵심 기능</span>
+            <strong class="stat-value">5대 주요 업무</strong>
+            <p>경제정책 · 예산 · 조세 · 국고 · 대외경제 총괄</p>
+          </div>
+          <div class="stat-card accent">
+            <span class="stat-label">국민과 함께</span>
+            <strong class="stat-value">국민참여예산</strong>
+            <p>국민이 직접 제안하고 심사하는 예산 편성</p>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">재정 투명성</span>
+            <strong class="stat-value">열린재정</strong>
+            <p>나라살림 수입·지출 현황을 한눈에 확인</p>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">대외 협력</span>
+            <strong class="stat-value">글로벌 경제</strong>
+            <p>G20·IMF 등 국제금융 및 통상 협력 주도</p>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Core Duties Section -->
+    <section class="section" id="duties">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">CORE RESPONSIBILITIES</span>
+          <h2>기획재정부 5대 주요 업무</h2>
+          <p>각 업무 영역을 클릭하여 국민 생활과 어떻게 연결되는지 자세히 살펴보세요.</p>
+        </div>
+
+        <div class="duty-tabs" role="tablist" aria-label="기획재정부 주요 업무 탭">
+          <button class="duty-tab active" role="tab" aria-selected="true" data-duty="economy">1. 경제정책 총괄</button>
+          <button class="duty-tab" role="tab" aria-selected="false" data-duty="budget">2. 국가예산 편성</button>
+          <button class="duty-tab" role="tab" aria-selected="false" data-duty="tax">3. 조세·세제 정책</button>
+          <button class="duty-tab" role="tab" aria-selected="false" data-duty="treasury">4. 국고·공공기관</button>
+          <button class="duty-tab" role="tab" aria-selected="false" data-duty="global">5. 대외·국제금융</button>
+        </div>
+
+        <div class="duty-panel" id="dutyPanel" role="tabpanel">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Budget Visualizer Section -->
+    <section class="section section-alt" id="budget">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">BUDGET OVERVIEW</span>
+          <h2>나라살림 한눈에 보기</h2>
+          <p>국민의 세금이 어떤 분야에 우선적으로 쓰이는지 주요 지출 분야를 클릭해 확인해 보세요.</p>
+          <div class="live-sync-bar" aria-live="polite">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>실시간 정책·예산 현황</span>
+            <span id="liveSyncTime" class="live-time">업데이트 확인 중...</span>
+            <button type="button" id="refreshLiveBtn" class="live-refresh-btn">지금 새로고침</button>
+          </div>
+        </div>
+
+        <div class="live-metrics-grid" id="liveMetricsGrid">
+          <!-- Populated by app.js -->
+        </div>
+
+        <div class="budget-layout">
+          <div class="budget-bars" id="budgetBars">
+            <!-- Populated by app.js -->
+          </div>
+          <div class="budget-detail" id="budgetDetail">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <div class="yearly-budget-box">
+          <div class="yearly-budget-head">
+            <div>
+              <h3>연도별(2008~2026) 국가 예산안 및 부처별 주요 사용내역</h3>
+              <p>2008년 기획재정부 출범 이후부터 현재까지의 정부예산안 규모와 주요 부처별 사용내역을 확인하세요.</p>
+            </div>
+            <div class="year-selector-wrap">
+              <label for="yearSelect" class="sr-only">연도 선택</label>
+              <select id="yearSelect" class="year-select" aria-label="연도별 예산안 선택">
+                <option value="2026">2026년 예산안</option>
+                <option value="2025">2025년 예산안</option>
+                <option value="2024">2024년 예산</option>
+                <option value="2023">2023년 예산</option>
+                <option value="2022">2022년 예산</option>
+                <option value="2021">2021년 예산</option>
+                <option value="2020">2020년 예산</option>
+                <option value="2019">2019년 예산</option>
+                <option value="2018">2018년 예산</option>
+                <option value="2017">2017년 예산</option>
+                <option value="2016">2016년 예산</option>
+                <option value="2015">2015년 예산</option>
+                <option value="2014">2014년 예산</option>
+                <option value="2013">2013년 예산</option>
+                <option value="2012">2012년 예산</option>
+                <option value="2011">2011년 예산</option>
+                <option value="2010">2010년 예산</option>
+                <option value="2009">2009년 예산</option>
+                <option value="2008">2008년 예산</option>
+              </select>
+            </div>
+          </div>
+          <div id="yearlyBudgetPanel" class="yearly-budget-panel">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Citizen-Focused Policies -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">FOR CITIZENS</span>
+          <h2>국민 체감 주요 정책</h2>
+          <p>일상 속에서 바로 체감할 수 있는 기획재정부의 대표 민생·경제 정책입니다.</p>
+        </div>
+
+        <div class="policy-grid" id="policyGrid">
+          <article class="policy-card" data-keywords="물가 민생 장바구니 생활비">
+            <div class="policy-icon">🛒</div>
+            <h3>장바구니 물가 안정</h3>
+            <p>농축수산물 할인 지원, 에너지·통신비 부담 완화 등 서민 생활물가 안정을 위한 범정부 대책을 총괄합니다.</p>
+            <span class="policy-tag">민생경제</span>
+          </article>
+
+          <article class="policy-card" data-keywords="세제 연말정산 소득세 서민 중산층">
+            <div class="policy-icon">🧾</div>
+            <h3>서민·중산층 세 부담 완화</h3>
+            <p>근로·자녀장려금 확대, 주거·교육비 세액공제 개선 등 실생활에 도움이 되는 세제 개편을 추진합니다.</p>
+            <span class="policy-tag">조세정책</span>
+          </article>
+
+          <article class="policy-card" data-keywords="청년 일자리 주거 자산형성">
+            <div class="policy-icon">🌱</div>
+            <h3>청년 도약 및 일자리 지원</h3>
+            <p>청년 자산형성, 맞춤형 취업·창업 지원, 주거 안정을 위한 재정 투자를 지속적으로 확대합니다.</p>
+            <span class="policy-tag">미래세대</span>
+          </article>
+
+          <article class="policy-card" data-keywords="예산 국민참여예산 제안">
+            <div class="policy-icon">🗳️</div>
+            <h3>국민참여예산 제도</h3>
+            <p>국민이 직접 예산 사업을 제안하고 심사·선정 과정에 참여하여 생활 밀착형 사업을 실현합니다.</p>
+            <span class="policy-tag">열린재정</span>
+          </article>
+
+          <article class="policy-card" data-keywords="첨단산업 반도체 AI R&D 성장">
+            <div class="policy-icon">🚀</div>
+            <h3>미래 성장동력 및 R&D 투자</h3>
+            <p>반도체·AI·바이오 등 국가전략기술 연구개발(R&D)과 기업 투자에 대한 세제·재정 지원을 강화합니다.</p>
+            <span class="policy-tag">혁신성장</span>
+          </article>
+
+          <article class="policy-card" data-keywords="공공기관 국채 재정건전성">
+            <div class="policy-icon">🏛️</div>
+            <h3>공공기관 혁신 및 대국민 서비스</h3>
+            <p>공공기관 경영평가와 기능 조정을 통해 비효율을 줄이고, 국민에게 더 나은 공공서비스를 제공합니다.</p>
+            <span class="policy-tag">공공혁신</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organization & History Section -->
+    <section class="section section-alt" id="org">
+      <div class="container">
+        <div class="about-banner">
+          <div class="about-banner-main">
+            <span class="section-eyebrow light">INSTITUTION &amp; HISTORY</span>
+            <h2>기획재정부 기관 안내 · 연혁</h2>
+            <p>
+              대한민국 경제·재정 정책의 컨트롤타워로서 국가의 중장기 발전 전략과 나라살림을 책임지고 있습니다.
+            </p>
+            <div class="about-meta">
+              <span>📍 (30112) 세종특별자치시 갈매로 477 정부세종청사 4동</span>
+              <span>☎ 대표전화 044-215-2114</span>
+            </div>
+          </div>
+          <div class="history-timeline" aria-label="기획재정부 주요 연혁">
+            <div class="history-item"><strong>1948</strong><span>재무부 · 기획처 설치</span></div>
+            <div class="history-item"><strong>1961</strong><span>경제기획원 발족</span></div>
+            <div class="history-item"><strong>1994</strong><span>재정경제원 통합</span></div>
+            <div class="history-item"><strong>2008</strong><span>기획재정부 출범 (기획예산처·재정경제부 통합)</span></div>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 52px;">
+          <span class="section-eyebrow">ORGANIZATION</span>
+          <h2>기획재정부 조직도</h2>
+          <p>경제정책·세제·대외경제를 담당하는 제1차관과 예산·재정·국고·공공기관을 담당하는 제2차관 체제로 운영됩니다.</p>
+        </div>
+
+        <div class="org-chart">
+          <div class="org-top">
+            <div class="org-node minister">
+              <span class="org-role">부총리 겸 (국무위원)</span>
+              <strong>기획재정부 장관</strong>
+              <span class="org-tel">대표전화 044-215-2114</span>
+            </div>
+          </div>
+
+          <div class="org-staff-row">
+            <div class="org-node staff">
+              <strong>대변인</strong>
+              <span class="org-meta">고위공무원단 · 044-215-2510</span>
+            </div>
+            <div class="org-node staff">
+              <strong>감사관</strong>
+              <span class="org-meta">고위공무원단 · 044-215-2610</span>
+            </div>
+            <div class="org-node staff">
+              <strong>기획조정실</strong>
+              <span class="org-meta">실장(1급) · 044-215-2210</span>
+            </div>
+          </div>
+
+          <div class="org-branches">
+            <div class="org-branch">
+              <div class="org-node vice-minister">
+                <span class="org-role">정무직 (차관급) · 경제·조세·대외경제</span>
+                <strong>제1차관</strong>
+                <span class="org-tel">비서실 044-215-2120</span>
+              </div>
+              <div class="org-units">
+                <div class="org-unit">
+                  <div class="org-unit-head">
+                    <h4>차관보 (경제정책)</h4>
+                    <span class="org-rank">1급 (고위공무원단)</span>
+                  </div>
+                  <p>경제정책국 · 정책조정국 · 민생경제정책</p>
+                  <span class="org-unit-tel">☎ 044-215-2710</span>
+                </div>
+                <div class="org-unit">
+                  <div class="org-unit-head">
+                    <h4>세제실</h4>
+                    <span class="org-rank">실장 (1급)</span>
+                  </div>
+                  <p>조세정책 · 소득·법인·재산·소비세제</p>
+                  <span class="org-unit-tel">☎ 044-215-4110</span>
+                </div>
+                <div class="org-unit">
+                  <div class="org-unit-head">
+                    <h4>국제경제관리관</h4>
+                    <span class="org-rank">1급 (고위공무원단)</span>
+                  </div>
+                  <p>국제금융국 · 대외경제국 · 개발금융국</p>
+                  <span class="org-unit-tel">☎ 044-215-4710</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="org-branch">
+              <div class="org-node vice-minister">
+                <span class="org-role">정무직 (차관급) · 예산·재정·국고·공공기관</span>
+                <strong>제2차관</strong>
+                <span class="org-tel">비서실 044-215-2130</span>
+              </div>
+              <div class="org-units">
+                <div class="org-unit">
+                  <div class="org-unit-head">
+                    <h4>예산실</h4>
+                    <span class="org-rank">실장 (1급)</span>
+                  </div>
+                  <p>예산총괄 · 사회·경제·행정·국방예산</p>
+                  <span class="org-unit-tel">☎ 044-215-7110</span>
+                </div>
+                <div class="org-unit">
+                  <div class="org-unit-head">
+                    <h4>재정관리관</h4>
+                    <span class="org-rank">1급 (고위공무원단)</span>
+                  </div>
+                  <p>재정정책국 · 재정성과관리국</p>
+                  <span class="org-unit-tel">☎ 044-215-5710</span>
+                </div>
+                <div class="org-unit">
+                  <div class="org-unit-head">
+                    <h4>국고 · 공공정책</h4>
+                    <span class="org-rank">국장 (고위공무원단)</span>
+                  </div>
+                  <p>국고국 · 공공정책국 (국채·공공기관 관리)</p>
+                  <span class="org-unit-tel">☎ 044-215-5110</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Citizen Participation -->
+    <section class="section section-dark" id="participation">
+      <div class="container participation-grid">
+        <div>
+          <span class="section-eyebrow light">CITIZEN PARTICIPATION</span>
+          <h2>국민의 목소리가<br />대한민국의 정책이 됩니다</h2>
+          <p class="participation-desc">
+            생활 속 불편을 해결하는 예산 아이디어부터 경제정책에 대한 의견까지,
+            기획재정부는 국민의 제안을 소중히 듣고 정책에 반영합니다.
+          </p>
+          <ul class="participation-list">
+            <li><strong>국민참여예산 제안:</strong> 누구나 생활 밀착형 사업 아이디어 제출 가능</li>
+            <li><strong>조세·재정 건의:</strong> 불합리한 세제나 재정 집행 개선 의견 접수</li>
+            <li><strong>정책 소통 창구:</strong> 주요 경제정책에 대한 국민 의견 수렴</li>
+          </ul>
+        </div>
+
+        <form class="proposal-form" id="proposalForm">
+          <h3>국민 정책 민원 · 의견 접수</h3>
+          <div class="form-row">
+            <div id="ministryContactBox" class="ministry-contact-box" aria-live="polite">
+            <span>☎ 대표전화: <strong id="ministryTel">044-215-2114</strong></span>
+            <span>✉ 민원 이메일: <strong id="ministryEmail">moef@korea.kr</strong></span>
+          </div>
+          <div class="form-group">
+              <label for="proposalName">성명</label>
+              <input type="text" id="proposalName" placeholder="홍길동" required />
+            </div>
+            <div id="ministryContactBox" class="ministry-contact-box" aria-live="polite">
+            <span>☎ 대표전화: <strong id="ministryTel">044-215-2114</strong></span>
+            <span>✉ 민원 이메일: <strong id="ministryEmail">moef@korea.kr</strong></span>
+          </div>
+          <div class="form-group">
+              <label for="proposalContact">연락처 또는 이메일</label>
+              <input type="text" id="proposalContact" placeholder="010-0000-0000 또는 이메일" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div id="ministryContactBox" class="ministry-contact-box" aria-live="polite">
+            <span>☎ 대표전화: <strong id="ministryTel">044-215-2114</strong></span>
+            <span>✉ 민원 이메일: <strong id="ministryEmail">moef@korea.kr</strong></span>
+          </div>
+          <div class="form-group">
+              <label for="proposalMinistry">접수 부처</label>
+              <select id="proposalMinistry" required>
+                <option value="기획재정부">기획재정부</option>
+                <option value="교육부">교육부</option>
+                <option value="과학기술정보통신부">과학기술정보통신부</option>
+                <option value="외교부">외교부</option>
+                <option value="통일부">통일부</option>
+                <option value="법무부">법무부</option>
+                <option value="국방부">국방부</option>
+                <option value="행정안전부">행정안전부</option>
+                <option value="문화체육관광부">문화체육관광부</option>
+                <option value="농림축산식품부">농림축산식품부</option>
+                <option value="산업통상자원부">산업통상자원부</option>
+                <option value="보건복지부">보건복지부</option>
+                <option value="환경부">환경부</option>
+                <option value="고용노동부">고용노동부</option>
+                <option value="여성가족부">여성가족부</option>
+                <option value="국토교통부">국토교통부</option>
+                <option value="해양수산부">해양수산부</option>
+                <option value="중소벤처기업부">중소벤처기업부</option>
+              </select>
+            </div>
+            <div id="ministryContactBox" class="ministry-contact-box" aria-live="polite">
+            <span>☎ 대표전화: <strong id="ministryTel">044-215-2114</strong></span>
+            <span>✉ 민원 이메일: <strong id="ministryEmail">moef@korea.kr</strong></span>
+          </div>
+          <div class="form-group">
+              <label for="proposalCategory">민원 · 제안 분야</label>
+              <select id="proposalCategory" required>
+                <option value="">분야를 선택하세요</option>
+                <option value="정책 민원 접수">정책 민원 접수</option>
+                <option value="국민참여예산 제안">국민참여예산 제안</option>
+                <option value="물가·민생경제 불편">물가·민생경제 불편</option>
+                <option value="조세·세제 개선">조세·세제 개선</option>
+                <option value="공공기관 서비스">공공기관 서비스</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="proposalTitle">제목</label>
+            <input type="text" id="proposalTitle" placeholder="예: 청년 교통비 지원 확대 요청" required />
+          </div>
+          <div id="ministryContactBox" class="ministry-contact-box" aria-live="polite">
+            <span>☎ 대표전화: <strong id="ministryTel">044-215-2114</strong></span>
+            <span>✉ 민원 이메일: <strong id="ministryEmail">moef@korea.kr</strong></span>
+          </div>
+          <div class="form-group">
+            <label for="proposalContent">민원 · 제안 내용</label>
+            <textarea id="proposalContent" rows="4" placeholder="불편 사항이나 정책 개선 의견을 구체적으로 작성해 주세요." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary full">민원 · 의견 접수하기</button>
+          <div id="proposalResult" class="proposal-result" aria-live="polite"></div>
+          <div id="petitionHistory" class="petition-history" hidden>
+            <div class="petition-history-head">
+              <div class="petition-history-title">
+                <h4>최근 접수 내역</h4>
+                <span id="doneCountBadge" class="done-count-badge">처리완료 <strong>0</strong>건</span>
+              </div>
+              <div class="petition-filter-tabs" role="tablist" aria-label="민원 처리 상태 필터">
+                <button type="button" class="petition-filter-tab active" data-filter="all">전체</button>
+                <button type="button" class="petition-filter-tab" data-filter="pending">처리중</button>
+                <button type="button" class="petition-filter-tab" data-filter="done">처리완료</button>
+              </div>
+            </div>
+            <ul id="petitionList"></ul>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">FAQ</span>
+          <h2>자주 묻는 질문</h2>
+          <p>기획재정부의 역할과 주요 업무에 대해 국민들이 자주 묻는 질문을 모았습니다.</p>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>기획재정부는 어떤 일을 하는 부처인가요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>기획재정부는 대한민국의 중장기 경제·사회 발전 전략을 수립하고, 국가 예산 편성·집행 관리, 조세제도 운영, 국고·국채 및 공공기관 관리, 대외경제·국제금융 협력을 총괄하는 중앙행정기관입니다.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>국가 예산은 어떤 과정을 거쳐 확정되나요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>각 부처의 예산 요구안을 바탕으로 기획재정부가 심의·조정하여 정부 예산안을 편성(매년 9월 초 국회 제출)하며, 이후 국회의 심의·의결을 거쳐 최종 확정됩니다.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>국민참여예산은 일반 국민도 신청할 수 있나요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>네, 대한민국 국민이라면 누구나 국민참여예산 홈페이지를 통해 새로운 예산 사업을 제안할 수 있으며, 전문가 검토와 국민투표를 거쳐 실제 정부 예산안에 반영됩니다.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>세법 개정안은 언제 발표되고 적용되나요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>기획재정부는 매년 7월 말경 다음 연도 세법개정안을 발표하며, 입법예고와 국무회의, 국회 심의를 거쳐 통과되면 통상 다음 해 1월 1일부터 시행됩니다.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>장바구니 물가 안정 대책은 어떻게 추진되나요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>농축수산물 할인 지원, 할당관세를 통한 수입 원가 인하, 에너지·통신비 부담 완화 등 관계 부처와 함께 범정부 물가안정 대책을 수시로 점검하고 시행합니다.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>공공기관의 경영 정보나 채용 정보는 어디서 확인하나요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>기획재정부가 운영하는 공공기관 경영정보 공개시스템(ALIO·알리오)을 통해 모든 공공기관의 재무 현황, 임직원 수, 채용 공고, 경영평가 결과를 투명하게 확인할 수 있습니다.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>개인투자용 국채는 일반 국민도 구매할 수 있나요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>네, 개인투자용 국채는 만기 보유 시 가산금리와 세제 혜택을 받을 수 있는 저축성 국채로, 지정된 판매대행기관(금융기관)을 통해 일반 개인도 청약·매입할 수 있습니다.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>근로·자녀장려금이나 연말정산 공제 기준은 어디서 확인하나요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>조세 제도와 공제 기준은 기획재정부가 마련하며, 실제 신청·조회 및 연말정산 서비스는 국세청 홈택스(Hometax)와 손택스 앱을 통해 이용하실 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Ministries Quick Links -->
+    <section class="section section-alt" id="ministries">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">GOVERNMENT MINISTRIES</span>
+          <h2>대한민국 정부 각 부처 공식 홈페이지 · 민원 접수</h2>
+          <p>각 부처 공식 홈페이지 방문 및 국민신문고(epeople.go.kr)를 통한 온라인 민원 접수를 바로 진행할 수 있습니다.</p>
+        </div>
+
+        <div class="ministry-grid">
+          <div class="ministry-card"><a href="https://www.moef.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-home"><span>기획재정부</span><small>moef.go.kr · ☎ 044-215-2114 ↗</small></a><a href="https://www.epeople.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-petition">민원 접수</a></div>
+          <div class="ministry-card"><a href="https://www.moe.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-home"><span>교육부</span><small>moe.go.kr · ☎ 02-6222-6060 ↗</small></a><a href="https://www.epeople.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-petition">민원 접수</a></div>
+          <div class="ministry-card"><a href="https://www.msit.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-home"><span>과학기술정보통신부</span><small>msit.go.kr · ☎ 044-202-4114 ↗</small></a><a href="https://www.epeople.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-petition">민원 접수</a></div>
+          <div class="ministry-card"><a href="https://www.mofa.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-home"><span>외교부</span><small>mofa.go.kr · ☎ 02-2100-2114 ↗</small></a><a href="https://www.epeople.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-petition">민원 접수</a></div>
+          <div class="ministry-card"><a href="https://www.unikorea.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-home"><span>통일부</span><small>unikorea.go.kr · ☎ 02-2100-5700 ↗</small></a><a href="https://www.epeople.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-petition">민원 접수</a></div>
+          <div class="ministry-card"><a href="https://www.moj.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-home"><span>법무부</span><small>moj.go.kr · ☎ 02-2110-3000 ↗</small></a><a href="https://www.epeople.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-petition">민원 접수</a></div>
+          <div class="ministry-card"><a href="https://www.mnd.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-home"><span>국방부</span><small>mnd.go.kr · ☎ 02-748-1111 ↗</small></a><a href="https://www.epeople.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-petition">민원 접수</a></div>
+          <div class="ministry-card"><a href="https://www.mois.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-home"><span>행정안전부</span><small>mois.go.kr · ☎ 044-205-1114 ↗</small></a><a href="https://www.epeople.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-petition">민원 접수</a></div>
+          <div class="ministry-card"><a href="https://www.mcst.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-home"><span>문화체육관광부</span><small>mcst.go.kr · ☎ 044-203-2000 ↗</small></a><a href="https://www.epeople.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-petition">민원 접수</a></div>
+          <div class="ministry-card"><a href="https://www.mafra.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-home"><span>농림축산식품부</span><small>mafra.go.kr · ☎ 044-201-1114 ↗</small></a><a href="https://www.epeople.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-petition">민원 접수</a></div>
+          <div class="ministry-card"><a href="https://www.motie.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-home"><span>산업통상자원부</span><small>motie.go.kr · ☎ 044-203-4000 ↗</small></a><a href="https://www.epeople.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-petition">민원 접수</a></div>
+          <div class="ministry-card"><a href="https://www.mohw.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-home"><span>보건복지부</span><small>mohw.go.kr · ☎ 044-202-2000 ↗</small></a><a href="https://www.epeople.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-petition">민원 접수</a></div>
+          <div class="ministry-card"><a href="https://www.me.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-home"><span>환경부</span><small>me.go.kr · ☎ 044-201-6000 ↗</small></a><a href="https://www.epeople.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-petition">민원 접수</a></div>
+          <div class="ministry-card"><a href="https://www.moel.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-home"><span>고용노동부</span><small>moel.go.kr · ☎ 044-202-7000 ↗</small></a><a href="https://www.epeople.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-petition">민원 접수</a></div>
+          <div class="ministry-card"><a href="https://www.mogef.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-home"><span>여성가족부</span><small>mogef.go.kr · ☎ 02-2100-6000 ↗</small></a><a href="https://www.epeople.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-petition">민원 접수</a></div>
+          <div class="ministry-card"><a href="https://www.molit.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-home"><span>국토교통부</span><small>molit.go.kr · ☎ 044-201-3000 ↗</small></a><a href="https://www.epeople.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-petition">민원 접수</a></div>
+          <div class="ministry-card"><a href="https://www.mof.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-home"><span>해양수산부</span><small>mof.go.kr · ☎ 044-200-5000 ↗</small></a><a href="https://www.epeople.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-petition">민원 접수</a></div>
+          <div class="ministry-card"><a href="https://www.mss.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-home"><span>중소벤처기업부</span><small>mss.go.kr · ☎ 044-204-7000 ↗</small></a><a href="https://www.epeople.go.kr" target="_blank" rel="noopener noreferrer" class="ministry-petition">민원 접수</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">기획재정부 | 국민 정보전달 포털</div>
+        <p class="footer-address">
+          (30112) 세종특별자치시 갈매로 477 정부세종청사 4동 · 대표전화: 044-215-2114
+        </p>
+        <p class="footer-note">
+          본 포털은 기획재정부의 주요 업무를 국민에게 알기 쉽게 소개하기 위해 제작된 정보전달용 웹 포털입니다.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#duties">주요 업무</a>
+        <a href="#budget">나라살림</a>
+        <a href="#services">체감 정책</a>
+        <a href="#participation">국민 참여</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
